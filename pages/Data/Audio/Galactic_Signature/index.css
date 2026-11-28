@@ -245,3 +245,18 @@ nav ul li {
         animation: none;
       }
     }
+
+/* ---- album player : full tracklist, loaded only when scrolled into view ---- */
+.center {
+  text-align: center;
+}
+
+.player-album {
+  display: block;
+  width: min(100%, 400px);
+  /* Bandcamp's stock large embed is 472px tall, which hides the tracklist.
+     Artwork is square, so the list gets the room the art width leaves over. */
+  height: calc(min(100vw, 400px) + 240px);
+  margin: 2rem auto 0;
+  border: 0;
+}

@@ -98,14 +98,15 @@ nav ul li {
       color: #fff;
     }
 
-    /* ---- header icon ---- */
+    /* ---- header icon : centered, same treatment as Shiva and Kali Dance ---- */
     body.container header {
-      text-align: left;
+      text-align: center;
+      padding: 2rem 1rem 0;
     }
 
     body.container #topmenus ul {
       margin: 0;
-      padding: 1rem;
+      padding: 0;
       list-style: none;
     }
 
@@ -113,26 +114,32 @@ nav ul li {
       display: inline-flex;
     }
 
-    body.container #topmenus img {
-      display: block;
-      width: 46px;
-      height: 46px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 50%;
-      background: rgba(0, 0, 0, 0.45);
-    }
-
     body.container #topmenus a {
+      display: inline-block;
       border-bottom: 0;
     }
 
-    body.container #topmenus a:hover img {
-      border-color: yellow;
+    body.container .tlinky {
+      display: block;
+      width: 64px;
+      height: 64px;
+      padding: 6px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.55);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    body.container .tlinky:hover,
+    body.container .tlinky:focus-visible {
+      transform: scale(1.08);
+      background: rgba(0, 0, 0, 0.85);
     }
 
     /* ---- the text, one paragraph at a time ---- */
     body.container .content {
       position: static;
+      box-sizing: border-box;
       width: 100%;
       max-width: 46rem;
       margin: 0 auto;
@@ -181,3 +188,18 @@ nav ul li {
         animation: none;
       }
     }
+
+/* ---- album player : full tracklist, loaded only when scrolled into view ---- */
+.center {
+  text-align: center;
+}
+
+.player-album {
+  display: block;
+  width: min(100%, 400px);
+  /* Bandcamp's stock large embed is 472px tall, which hides the tracklist.
+     Artwork is square, so the list gets the room the art width leaves over. */
+  height: calc(min(100vw, 400px) + 240px);
+  margin: 2rem auto 0;
+  border: 0;
+}
